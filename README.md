@@ -1,11 +1,42 @@
-<div align="center">
+# استودیو نریشن دوزبانه آوا | Ava Narration Studio
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+**سازنده : Dr.Hamid**
 
-  <h1>Built with AI Studio</h2>
+استودیوی کامل و یکپارچه برای تبدیل متن فارسی، انگلیسی و دوزبانه به نریشن طبیعی با کیفیت پخش، کارگردانی دیالوگ دو یا سه‌نفره، **ابزار گوینده حرفه‌ای هوشمند** (بررسی املایی، نیم‌فاصله، دستوری، تلفظی، تمرین ۲ دقیقه‌ای گرم‌کردن صدا و تحلیل صوتی)، **استودیو ادبی و شعر**، و **مستندساز هوشمند** با بوم صحنه‌سازی و خروجی ویدیوی هماهنگ با سرعت صوت.
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+---
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## معماری فنی پروژه (Full-Stack)
 
-</div>
+- **Frontend:** Vite + React 19 + TypeScript + Tailwind CSS v4 (خروجی بیلد: پوشه `dist/`)
+- **Backend API:** Express 5 (`server.ts`) روی پورت `3000` (یا `process.env.PORT`)
+- **AI & Broadcast TTS Engine:** `@google/genai` سمت سرور از طریق مسیرهای `/api/*` با نگهداری امن `GEMINI_API_KEY` در متغیرهای محیطی سرور
+
+---
+
+## راه‌اندازی محلی و استقرار (Build & Deploy)
+
+```bash
+npm install
+npm run build   # تولید فایل‌های فرانت‌اند در پوشه dist/
+npm run start   # اجرای سرور Express و سرو اپلیکیشن روی پورت 3000
+```
+
+برای اجرای محیط توسعه:
+
+```bash
+npm run dev
+```
+
+### متغیر محیطی مورد نیاز سرور
+
+در سرور میزبان یا فایل `.env` مقدار زیر را تنظیم کنید (نمونه در `.env.example`):
+
+- `GEMINI_API_KEY` — کلید API برای مدل‌های متنی و تولید صوت استودیویی
+
+---
+
+## نکته بسیار مهم درباره ارسال به GitHub و استقرار (Cloudflare Pages در برابر Full-Stack)
+
+1. **مخزن جدید بسازید یا برنچ درست را بررسی کنید:** اگر پروژه را به مخزنی در GitHub بفرستید که از قبل پروژهٔ قدیمی‌تر (مثلاً نسخهٔ PWA آفلاین با پوشهٔ `public/` و مسیر `#/projects`) روی برنچ `main` آن قرار دارد، ممکن است تغییر در برنچ جداگانه‌ای برود یا هنگام Sync فایل‌های قدیمی جایگزین شوند. برای جلوگیری از این تداخل، همیشه به یک **مخزن خالی و جدید (New Empty Repository)** در GitHub Push کنید.
+2. **میزبان مناسب:** این برنامه دارای سرور Node.js (`server.ts`) و مسیرهای `/api/*` است. سرویس‌های صرفاً استاتیک مثل **Cloudflare Pages** (به‌خصوص اگر خروجی روی `public/` تنظیم شده باشد) فایل‌های استاتیک قدیمی را سرو می‌کنند و سرور Express را اجرا نمی‌کنند. برای استقرار کامل، از پلتفرم‌هایی با پشتیبانی Node.js Full-Stack مانند **Google Cloud Run**، **Render**، **Railway**، **Fly.io** یا سرور اختصاصی با دستور `npm run build` و `npm start` استفاده کنید.

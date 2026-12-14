@@ -1,0 +1,6 @@
+{
+  "name": "Ava Narration Studio | استودیو نریشن دوزبانه آوا",
+  "description": "استودیوی دوزبانه فارسی و انگلیسی تبدیل متن به نریشن طبیعی، کارگردانی دیالوگ، میز ادبی، مستندساز و ابزار گوینده حرفه‌ای هوشمند.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
